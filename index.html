@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="食堂 れれれん｜池尻大橋の食堂×居酒屋。旧校舎跡地HOME/WORK VILLAGEで、日常の晩ごはんを。夜2,000円台から気軽に。">
+  <meta name="theme-color" content="#171510">
+  <!-- OGP -->
+  <meta property="og:title" content="食堂 れれれん｜池尻大橋">
+  <meta property="og:description" content="池尻大橋の食堂×居酒屋。夜2,000〜2,999円で気軽に使える、池尻の隠れ食堂。">
+  <meta property="og:type" content="restaurant">
+  <!-- ★ OG画像: images/ogp.jpg に差し替えてください（推奨サイズ 1200×630px） ★ -->
+  <!-- <meta property="og:image" content="https://あなたのドメイン/images/ogp.jpg"> -->
+  <title>食堂 れれれん｜池尻大橋</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       CSS Custom Properties
+    ========================================================= */
+    :root {
+      --bg:           #171510;
+      --bg-alt:       #1d1b15;
+      --bg-card:      #23201a;
+      --gold:         #c8921a;
+      --gold-light:   #e4b44a;
+      --gold-dim:     rgba(200, 146, 26, 0.25);
+      --cream:        #f0e8d4;
+      --cream-muted:  #a8987e;
+      --border:       #2e2920;
+      --border-gold:  rgba(200, 146, 26, 0.3);
+      --radius:       12px;
+      --ease:         cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* =========================================================
+       Reset & Base
+    ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+
+    /* =========================================================
+       Scroll-reveal utility
+    ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal.delay-1 { transition-delay: 0.08s; }
+    .reveal.delay-2 { transition-delay: 0.16s; }
+    .reveal.delay-3 { transition-delay: 0.24s; }
+
+    /* =========================================================
+       Typography helpers
+    ========================================================= */
+    .label {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+
+    .heading {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.5rem, 5vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0.03em;
+    }
+
+    .divider {
+      width: 1.8rem;
+      height: 2px;
+      background: var(--gold);
+      margin: 1rem 0 1.6rem;
+    }
+
+    /* =========================================================
+       Header
+    ========================================================= */
+    #header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 500;
+      padding: 0.9rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s var(--ease), backdrop-filter 0.4s var(--ease);
+    }
+    #header.solid {
+      background: rgba(23, 21, 16, 0.93);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .logo {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .logo span { color: var(--gold-light); }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--gold);
+      color: #111;
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.48rem 1.05rem;
+      border-radius: 100px;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .header-cta:active { transform: scale(0.96); background: var(--gold-light); }
+
+    /* =========================================================
+       Hero
+    ========================================================= */
+    #hero {
+      position: relative;
+      height: 100svh;
+      min-height: 580px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 4.5rem;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* ── 背景 ──────────────────────────────────────────────
+       ★ 写真に差し替える場合:
+          1. <img id="hero-img"> の src 属性に画像パスを入れる
+          2. #hero-img の opacity を 1 にする
+          3. .hero-grad の background グラジェントを調整する
+    ────────────────────────────────────────────────────── */
+    #hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0; /* ← 写真設定後は 1 に変更 */
+    }
+
+    .hero-base {
+      position: absolute;
+      inset: 0;
+      /* ★ 仮背景（写真追加後は削除可） ★ */
+      background: radial-gradient(ellipse at 40% 30%, #3d2b0d 0%, #1c1508 50%, #171510 100%);
+    }
+
+    .hero-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(23,21,16,0.15) 0%,
+        rgba(23,21,16,0.55) 55%,
+        rgba(23,21,16,0.95) 85%,
+        #171510 100%
+      );
+    }
+
+    /* 旧校舎ノート風グリッドオーバーレイ */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,146,26,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,146,26,0.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+
+    .hero-body {
+      position: relative;
+      padding: 0 1.5rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.62rem;
+      letter-spacing: 0.32em;
+      padding: 0.3rem 0.9rem;
+      margin-bottom: 1.4rem;
+      border-radius: 2px;
+    }
+
+    .hero-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(3rem, 14vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.75rem;
+    }
+    .hero-name em {
+      font-style: normal;
+      color: var(--gold-light);
+      display: block;
+    }
+
+    .hero-location {
+      font-size: 0.8rem;
+      color: var(--cream-muted);
+      letter-spacing: 0.18em;
+      margin-bottom: 0.55rem;
+    }
+
+    .hero-tagline {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(0.95rem, 3.5vw, 1.2rem);
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      opacity: 0.88;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.7rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--gold);
+      color: #111;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      padding: 0.85rem 2rem;
+      border-radius: 100px;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-main:active { transform: scale(0.96); background: var(--gold-light); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border: 1.5px solid rgba(240,232,212,0.35);
+      color: var(--cream);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 0.85rem 1.75rem;
+      border-radius: 100px;
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .btn-ghost:active { border-color: var(--gold); color: var(--gold-light); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 1.4rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--cream-muted);
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      animation: nudge 2.2s ease-in-out infinite;
+    }
+    .hero-scroll::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 28px;
+      background: linear-gradient(to bottom, var(--cream-muted), transparent);
+    }
+    @keyframes nudge {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      55%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* =========================================================
+       Section base
+    ========================================================= */
+    .sec {
+      padding: 5rem 1.5rem;
+    }
+    .sec-alt { background: var(--bg-alt); }
+
+    .inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .sec-head { margin-bottom: 2.4rem; }
+
+    /* =========================================================
+       Concept
+    ========================================================= */
+    .concept-lead {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.05rem, 3.8vw, 1.3rem);
+      line-height: 1.85;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.4rem;
+    }
+    .concept-lead strong { color: var(--gold-light); }
+
+    .concept-body {
+      font-size: 0.88rem;
+      color: var(--cream-muted);
+      line-height: 1.95;
+      margin-bottom: 2.4rem;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+    @media (min-width: 560px) {
+      .features { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .feat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.25rem;
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      transition: border-color 0.3s;
+    }
+    .feat:hover { border-color: var(--border-gold); }
+
+    .feat-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 0.05rem; }
+
+    .feat h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .feat p {
+      font-size: 0.79rem;
+      color: var(--cream-muted);
+      line-height: 1.75;
+    }
+
+    /* =========================================================
+       Menu
+    ========================================================= */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+    @media (min-width: 560px) {
+      .menu-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .menu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.3s var(--ease), border-color 0.3s;
+    }
+    .menu-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-gold);
+    }
+
+    /* ★ メニュー写真の入れ方:
+         <div class="menu-photo ph-N"> を
+         <img class="menu-photo" src="images/menu-N.jpg" alt="料理名"> に差し替えてください
+         aspect-ratio: 1 で正方形になります */
+    .menu-photo {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.65rem;
+      color: rgba(200,146,26,0.55);
+      letter-spacing: 0.1em;
+    }
+    .menu-photo span:first-child { font-size: 1.5rem; }
+
+    /* 仮のグラデーション背景（写真に差し替え後は不要） */
+    .ph-1 { background: linear-gradient(135deg, #4a2e08 0%, #2a1a06 60%, #1e1308 100%); }
+    .ph-2 { background: linear-gradient(135deg, #3d1208 0%, #280c08 60%, #140808 100%); }
+    .ph-3 { background: linear-gradient(135deg, #163008 0%, #0e2008 60%, #081408 100%); }
+    .ph-4 { background: linear-gradient(135deg, #0a1832 0%, #080e20 60%, #080c14 100%); }
+    .ph-5 { background: linear-gradient(135deg, #342e08 0%, #201c08 60%, #141208 100%); }
+    .ph-6 { background: linear-gradient(135deg, #2a0e2e 0%, #1a0c20 60%, #120814 100%); }
+
+    .menu-info { padding: 0.85rem 1rem 1.05rem; }
+
+    .menu-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      line-height: 1.4;
+    }
+    .menu-desc {
+      font-size: 0.7rem;
+      color: var(--cream-muted);
+      line-height: 1.65;
+      margin-bottom: 0.5rem;
+    }
+    .menu-price {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .menu-note {
+      text-align: center;
+      margin-top: 1.4rem;
+      font-size: 0.75rem;
+      color: var(--cream-muted);
+    }
+
+    /* =========================================================
+       Gallery
+    ========================================================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      /* 左右いっぱいに広げる */
+      margin: 0 -1.5rem;
+    }
+
+    .gallery-item {
+      aspect-ratio: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ★ ギャラリー写真の入れ方:
+         <div class="gp gp-N"> を
+         <img src="images/gallery-N.jpg" alt="" loading="lazy"> に差し替えてください */
+    .gallery-item img, .gp {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gp { display: block; }
+    .gp-1 { background: linear-gradient(160deg, #302010, #180f08); }
+    .gp-2 { background: linear-gradient(160deg, #0e180a, #081008); }
+    .gp-3 { background: linear-gradient(160deg, #180a0a, #100808); }
+    .gp-4 { background: linear-gradient(160deg, #0a0e18, #080c10); }
+    .gp-5 { background: linear-gradient(160deg, #181808, #101008); }
+    .gp-6 { background: linear-gradient(160deg, #180818, #100810); }
+
+    .ig-link-wrap {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .btn-ig {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.85rem 2rem;
+      border-radius: 100px;
+      transition: opacity 0.25s, transform 0.2s;
+    }
+    .btn-ig:active { opacity: 0.88; transform: scale(0.97); }
+
+    /* =========================================================
+       Reserve banner
+    ========================================================= */
+    #reserve {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+    }
+
+    #reserve h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.3rem, 5vw, 1.8rem);
+      margin-bottom: 0.65rem;
+    }
+    #reserve .sub {
+      font-size: 0.85rem;
+      color: var(--cream-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .tel-link {
+      display: block;
+      font-size: clamp(1.6rem, 7vw, 2.2rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem;
+      transition: color 0.2s;
+    }
+    .tel-link:active { color: var(--gold); }
+
+    .tel-note {
+      font-size: 0.72rem;
+      color: var(--cream-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    /* =========================================================
+       Shop Info
+    ========================================================= */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .info-table tr { border-bottom: 1px solid var(--border); }
+    .info-table tr:last-child { border-bottom: none; }
+
+    .info-table th {
+      text-align: left;
+      vertical-align: top;
+      padding: 1.05rem 1rem 1.05rem 0;
+      width: 5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .info-table td {
+      padding: 1.05rem 0;
+      font-size: 0.87rem;
+      line-height: 1.75;
+    }
+    .info-table td a {
+      color: var(--gold-light);
+      border-bottom: 1px solid var(--border-gold);
+      transition: color 0.2s;
+    }
+    .info-table td a:hover { color: var(--gold); }
+
+    .info-sub {
+      font-size: 0.72rem;
+      color: var(--cream-muted);
+      margin-top: 0.2rem;
+    }
+
+    .price-chip {
+      display: inline-block;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-gold);
+      border-radius: 4px;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.68rem;
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
+      margin-top: 0.25rem;
+    }
+
+    /* =========================================================
+       Access
+    ========================================================= */
+    .map-wrap {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 1.4rem;
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 270px;
+      display: block;
+      filter: grayscale(15%) brightness(0.82) contrast(1.08) saturate(0.9);
+    }
+
+    .access-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+    }
+    .access-row {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .access-row:last-child { border-bottom: none; }
+    .access-icon { color: var(--gold); font-size: 1rem; flex-shrink: 0; width: 1.3rem; text-align: center; margin-top: 0.1rem; }
+    .access-label { font-size: 0.7rem; color: var(--cream-muted); margin-bottom: 0.15rem; }
+    .access-val { color: var(--cream); line-height: 1.6; }
+
+    .btn-gmap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.9rem;
+      border-radius: var(--radius);
+      transition: background 0.25s;
+    }
+    .btn-gmap:active { background: rgba(200,146,26,0.1); }
+
+    /* =========================================================
+       Footer
+    ========================================================= */
+    footer {
+      background: #0f0e0b;
+      padding: 2.8rem 1.5rem;
+      text-align: center;
+    }
+    .foot-logo {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.3rem;
+    }
+    .foot-sub {
+      font-size: 0.68rem;
+      color: var(--cream-muted);
+      letter-spacing: 0.14em;
+      margin-bottom: 1.5rem;
+    }
+    .foot-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.2rem;
+      justify-content: center;
+      margin-bottom: 1.8rem;
+    }
+    .foot-nav a {
+      font-size: 0.75rem;
+      color: var(--cream-muted);
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+    .foot-nav a:hover { color: var(--gold-light); }
+    .foot-copy {
+      font-size: 0.62rem;
+      color: rgba(168,152,126,0.35);
+      letter-spacing: 0.12em;
+    }
+
+    /* =========================================================
+       Floating reserve button
+    ========================================================= */
+    .floating {
+      position: fixed;
+      bottom: calc(1.4rem + env(safe-area-inset-bottom));
+      right: 1.2rem;
+      z-index: 400;
+    }
+    .floating-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--gold);
+      color: #111;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.85rem 1.5rem;
+      border-radius: 100px;
+      box-shadow: 0 4px 24px rgba(200,146,26,0.45);
+      transition: background 0.25s, transform 0.2s;
+      white-space: nowrap;
+    }
+    .floating-btn:active { transform: scale(0.95); background: var(--gold-light); }
+
+    /* =========================================================
+       Opening badge
+    ========================================================= */
+    .open-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-gold);
+      border-radius: 100px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.7rem;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.9rem;
+    }
+    .open-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--gold-light);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.7); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header id="header">
+  <div class="logo">食堂 <span>れれれん</span></div>
+  <a href="tel:0334871133" class="header-cta">📞 予約する</a>
+</header>
+
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="hero">
+  <div class="hero-base"></div>
+  <!--
+    ★ ヒーロー写真の入れ方 ★
+    1. images/ フォルダに hero.jpg を入れる
+    2. 下の img タグの src を "images/hero.jpg" にする
+    3. opacity: 0 → 1 にする（CSSの #hero-img を編集）
+    または、この img タグごと削除して .hero-base の background-image を設定してもOK
+  -->
+  <img id="hero-img" src="" alt="食堂 れれれん">
+  <div class="hero-grad"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-body reveal">
+    <div class="hero-badge">IKEJIRIOHASHI · SETAGAYA · TOKYO</div>
+    <h1 class="hero-name">
+      食堂
+      <em>れれれん</em>
+    </h1>
+    <p class="hero-location">池尻大橋 · HOME/WORK VILLAGE</p>
+    <p class="hero-tagline">ただいま。池尻の隠れ食堂。</p>
+    <div class="hero-actions">
+      <a href="tel:0334871133" class="btn-main">📞 今すぐ予約</a>
+      <a href="#menu" class="btn-ghost">メニューを見る</a>
+    </div>
+  </div>
+
+  <span class="hero-scroll">SCROLL</span>
+</section>
+
+
+<!-- ============================================================
+     CONCEPT
+============================================================ -->
+<section class="sec" id="concept">
+  <div class="inner">
+
+    <div class="sec-head reveal">
+      <span class="label">OUR STORY</span>
+      <h2 class="heading">校舎跡に生まれた、<br>夜ごはんのある場所。</h2>
+      <div class="divider"></div>
+    </div>
+
+    <p class="concept-lead reveal delay-1">
+      旧・池尻中学校の<strong>跡地に建つ複合施設</strong>の中に、<br>
+      「食堂 れれれん」はあります。
+    </p>
+
+    <p class="concept-body reveal delay-2">
+      どこかなつかしい雰囲気の空間で、食堂のような気軽さと、居酒屋のような楽しさが交わります。一人でふらっとも、大切な人と囲んでも。夜2,000円台から楽しめる、池尻の「ただいま」の場所です。
+    </p>
+
+    <div class="features">
+      <div class="feat reveal delay-1">
+        <span class="feat-icon">🏫</span>
+        <div>
+          <h3>旧校舎の記憶</h3>
+          <p>池尻中学校跡地。どこかなつかしい空気が漂う空間で、ゆっくり過ごしてください。</p>
+        </div>
+      </div>
+      <div class="feat reveal delay-2">
+        <span class="feat-icon">🍚</span>
+        <div>
+          <h3>食堂×居酒屋</h3>
+          <p>定食の温かさと居酒屋の気楽さ。どちらの顔も持つ、ちょうどいいお店です。</p>
+        </div>
+      </div>
+      <div class="feat reveal delay-3">
+        <span class="feat-icon">💴</span>
+        <div>
+          <h3>夜2,000円〜</h3>
+          <p>特別な日でなくても来られる価格帯。平日の晩ごはんにも気軽にどうぞ。</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     MENU
+============================================================ -->
+<section class="sec sec-alt" id="menu">
+  <div class="inner">
+
+    <div class="sec-head reveal">
+      <span class="label">MENU</span>
+      <h2 class="heading">おすすめメニュー</h2>
+      <div class="divider"></div>
+    </div>
+
+    <!--
+      ★ メニュー写真の差し替え方 ★
+      各メニューカードの <div class="menu-photo ph-N"> を
+      <img class="menu-photo" src="images/menu-N.jpg" alt="料理名"> に置き換えてください。
+      名前・説明・価格も同様に差し替えてください。
+    -->
+    <div class="menu-grid">
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-photo ph-1">
+          <span>🍱</span>
+          <span>本日の定食</span>
+        </div>
+        <div class="menu-info">
+          <p class="menu-name">日替わり定食</p>
+          <p class="menu-desc">主菜＋小鉢3品＋ごはん＋味噌汁。その日の仕入れでいちばんうまいものを。</p>
+          <p class="menu-price">¥ 980</p>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-2">
+        <div class="menu-photo ph-2">
+          <span>🍳</span>
+          <span>人気No.1</span>
+        </div>
+        <div class="menu-info">
+          <p class="menu-name">れれれん唐揚げ</p>
+          <p class="menu-desc">にんにく醤油で24時間漬け込み、カラッと揚げた看板メニュー。</p>
+          <p class="menu-price">¥ 680</p>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-3">
+        <div class="menu-photo ph-3">
+          <span>🥘</span>
+          <span>季節限定</span>
+        </div>
+        <div class="menu-info">
+          <p class="menu-name">本日の煮込み</p>
+          <p class="menu-desc">じっくり煮込んだ滋味深い一皿。白いごはんが止まらない。</p>
+          <p class="menu-price">¥ 780</p>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-photo ph-4">
+          <span>🍶</span>
+          <span>地酒あります</span>
+        </div>
+        <div class="menu-info">
+          <p class="menu-name">刺身盛り合わせ</p>
+          <p class="menu-desc">豊洲から直送。その日の鮮魚を3〜5種盛りで。</p>
+          <p class="menu-price">¥ 1,280〜</p>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-2">
+        <div class="menu-photo ph-5">
+          <span>🥗</span>
+          <span>さっぱり系</span>
+        </div>
+        <div class="menu-info">
+          <p class="menu-name">れれれんサラダ</p>
+          <p class="menu-desc">自家製ドレッシング。野菜ごろごろで、箸休めにも一品にも。</p>
+          <p class="menu-price">¥ 580</p>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-3">
+        <div class="menu-photo ph-6">
+          <span>🍺</span>
+          <span>飲み放題あり</span>
+        </div>
+        <div class="menu-info">
+          <p class="menu-name">生ビール / サワー</p>
+          <p class="menu-desc">キンキンに冷えた生。サワー各種・日本酒・ワインも揃えてます。</p>
+          <p class="menu-price">¥ 480〜</p>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="menu-note reveal">※ 仕入れにより内容が変わる場合があります</p>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     GALLERY
+============================================================ -->
+<section class="sec" id="gallery">
+
+  <div class="inner">
+    <div class="sec-head reveal">
+      <span class="label">GALLERY</span>
+      <h2 class="heading">フォトギャラリー</h2>
+      <div class="divider"></div>
+    </div>
+  </div>
+
+  <!--
+    ★ ギャラリー写真の差し替え方 ★
+    <div class="gp gp-N"> を
+    <img src="images/gallery-N.jpg" alt="" loading="lazy"> に置き換えてください。
+    6枚で3×2グリッドになります。
+  -->
+  <div class="gallery-grid reveal">
+    <div class="gallery-item"><div class="gp gp-1"></div></div>
+    <div class="gallery-item"><div class="gp gp-2"></div></div>
+    <div class="gallery-item"><div class="gp gp-3"></div></div>
+    <div class="gallery-item"><div class="gp gp-4"></div></div>
+    <div class="gallery-item"><div class="gp gp-5"></div></div>
+    <div class="gallery-item"><div class="gp gp-6"></div></div>
+  </div>
+
+  <div class="ig-link-wrap reveal">
+    <a href="https://www.instagram.com/lelelengtokyo/" target="_blank" rel="noopener noreferrer" class="btn-ig">
+      📷 Instagramで最新写真を見る
+    </a>
+  </div>
+
+</section>
+
+
+<!-- ============================================================
+     RESERVE BANNER
+============================================================ -->
+<section id="reserve">
+  <div class="open-badge reveal"><span class="open-dot"></span>2026年2月オープン</div>
+  <p class="label reveal">RESERVATION</p>
+  <h2 class="reveal">ご予約・お問い合わせ</h2>
+  <p class="sub reveal">電話でのご予約を承っております。<br>お気軽にどうぞ。</p>
+  <a href="tel:0334871133" class="tel-link reveal">03-3487-1133</a>
+  <p class="tel-note reveal">営業時間内にお電話ください</p>
+</section>
+
+
+<!-- ============================================================
+     SHOP INFO
+============================================================ -->
+<section class="sec sec-alt" id="info">
+  <div class="inner">
+
+    <div class="sec-head reveal">
+      <span class="label">SHOP INFO</span>
+      <h2 class="heading">店舗情報</h2>
+      <div class="divider"></div>
+    </div>
+
+    <table class="info-table reveal">
+      <tr>
+        <th>店名</th>
+        <td>食堂 れれれん</td>
+      </tr>
+      <tr>
+        <th>住所</th>
+        <td>
+          東京都世田谷区池尻2-4-5<br>
+          HOME/WORK VILLAGE 111
+        </td>
+      </tr>
+      <tr>
+        <th>TEL</th>
+        <td><a href="tel:0334871133">03-3487-1133</a></td>
+      </tr>
+      <tr>
+        <th>営業</th>
+        <td>
+          ランチ　11:30 〜 14:00（L.O. 13:30）<br>
+          ディナー　17:30 〜 23:00（L.O. 22:30）
+          <p class="info-sub">※ 詳細はInstagramをご確認ください</p>
+        </td>
+      </tr>
+      <tr>
+        <th>定休日</th>
+        <td>
+          <!-- ★ 定休日を差し替えてください ★ -->
+          不定休（Instagramにて告知）
+        </td>
+      </tr>
+      <tr>
+        <th>最寄駅</th>
+        <td>
+          東急田園都市線・世田谷線<br>
+          <strong>池尻大橋駅</strong> 徒歩 3 分
+          <!-- ★ 徒歩分数を差し替えてください ★ -->
+        </td>
+      </tr>
+      <tr>
+        <th>予算</th>
+        <td>
+          夜：2,000〜2,999円<br>
+          <span class="price-chip">気軽に使える価格帯</span>
+        </td>
+      </tr>
+      <tr>
+        <th>SNS</th>
+        <td>
+          <a href="https://www.instagram.com/lelelengtokyo/" target="_blank" rel="noopener noreferrer">
+            @lelelengtokyo
+          </a>
+        </td>
+      </tr>
+    </table>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     ACCESS
+============================================================ -->
+<section class="sec" id="access">
+  <div class="inner">
+
+    <div class="sec-head reveal">
+      <span class="label">ACCESS</span>
+      <h2 class="heading">アクセス</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="map-wrap reveal">
+      <!--
+        ★ Google マップ埋め込み ★
+        より正確にピンを立てたい場合は、Googleマップで
+        「東京都世田谷区池尻2-4-5 HOME/WORK VILLAGE」を検索し、
+        「共有」→「地図を埋め込む」からiframeコードをコピーして
+        下のiframeを置き換えてください（API不要）。
+      -->
+      <iframe
+        src="https://maps.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E6%B1%A0%E5%B0%BB2-4-5+HOME+WORK+VILLAGE&output=embed&hl=ja&z=16"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        title="食堂れれれん アクセスマップ">
+      </iframe>
+    </div>
+
+    <div class="access-box reveal">
+      <div class="access-row">
+        <span class="access-icon">📍</span>
+        <div>
+          <p class="access-label">住所</p>
+          <p class="access-val">東京都世田谷区池尻2-4-5<br>HOME/WORK VILLAGE 111</p>
+        </div>
+      </div>
+      <div class="access-row">
+        <span class="access-icon">🚃</span>
+        <div>
+          <p class="access-label">最寄り駅</p>
+          <p class="access-val">東急田園都市線・世田谷線「池尻大橋駅」<br>徒歩 3 分</p>
+        </div>
+      </div>
+      <div class="access-row">
+        <span class="access-icon">📞</span>
+        <div>
+          <p class="access-label">電話</p>
+          <p class="access-val"><a href="tel:0334871133" style="color:var(--gold-light)">03-3487-1133</a></p>
+        </div>
+      </div>
+    </div>
+
+    <a href="https://maps.google.com/?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E6%B1%A0%E5%B0%BB2-4-5+HOME+WORK+VILLAGE" target="_blank" rel="noopener noreferrer" class="btn-gmap reveal">
+      🗺 Google マップで開く
+    </a>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <p class="foot-logo">食堂 れれれん</p>
+  <p class="foot-sub">IKEJIRIOHASHI · SETAGAYA · TOKYO</p>
+  <nav class="foot-nav">
+    <a href="#concept">コンセプト</a>
+    <a href="#menu">メニュー</a>
+    <a href="#gallery">ギャラリー</a>
+    <a href="#info">店舗情報</a>
+    <a href="#access">アクセス</a>
+    <a href="https://www.instagram.com/lelelengtokyo/" target="_blank" rel="noopener noreferrer">Instagram</a>
+  </nav>
+  <p class="foot-copy">© 2026 食堂 れれれん. All rights reserved.</p>
+</footer>
+
+
+<!-- ============================================================
+     FLOATING BUTTON
+============================================================ -->
+<div class="floating">
+  <a href="tel:0334871133" class="floating-btn">📞 予約する</a>
+</div>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  // ── ヘッダー: スクロールで背景を付ける ──
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('solid', window.scrollY > 56);
+  }, { passive: true });
+
+  // ── スクロールで要素をフェードイン ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  revealEls.forEach(el => io.observe(el));
+
+  // Hero は最初から表示
+  document.querySelector('#hero .reveal')?.classList.add('visible');
+</script>
+
+</body>
+</html>
